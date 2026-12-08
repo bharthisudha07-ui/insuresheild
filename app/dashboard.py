@@ -45,7 +45,7 @@ with tab_queue:
     shown["reasons"] = [" | ".join(r) for r in scorer.reason_codes(shown)]
     cols = ["claim_id", "policy_type", "claim_amount", "fraud_probability", "priority_score", "reasons"]
     st.dataframe(shown[cols].style.format({"claim_amount": "${:,.0f}", "fraud_probability": "{:.1%}",
-                                           "priority_score": "{:,.0f}"}), use_container_width=True, hide_index=True)
+                                           "priority_score": "{:,.0f}"}),  hide_index=True)
 
 # ---------------- Score a claim ----------------
 with tab_score:
