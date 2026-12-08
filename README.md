@@ -2,8 +2,7 @@
 
 An end-to-end ML system that scores insurance claims for fraud risk in real time, explains every
 flag in plain language, and gives adjusters a review queue ranked by **fraud risk x claim amount**.
-Built as the insurance-claims variant of the *SentinelGuard* fraud-detection project from the
-AI Internship Master Portfolio 2026-2027.
+Built as the insurance-claims variant of the *SentinelGuard* fraud-detection project. 
 
 ## Business problem
 A mid-sized insurer handles ~20,000 claims a month; roughly 2-3% are fraudulent (staged accidents,
@@ -42,7 +41,7 @@ pip install -r requirements.txt
 
 python -m src.generate_data --n 20000     # synthetic claims -> data/claims.csv
 python -m src.train                       # add --tune for Optuna search
-pytest -q                                 # tests
+python -m pytest -q                                 # tests
 
 uvicorn api.main:app --reload             # API docs at http://localhost:8000/docs
 streamlit run app/dashboard.py            # dashboard at http://localhost:8501
@@ -75,9 +74,13 @@ Fill this in after running `python -m src.train` (values are in `models/metrics.
 
 | Model | ROC-AUC | PR-AUC | Recall @ 5% FPR |
 |---|---|---|---|
-| Logistic Regression | | | |
-| Random Forest | | | |
-| XGBoost (tuned) | | | |
+| Logistic Regression | 0.9745 | 0.7675 | 0.86 |
+| Random Forest | 0.9826 | 0.7884 | 0.88 |
+| XGBoost | 0.9792 | 0.8045 | 0.86 |
+
+**Final XGBoost model (cost-optimised threshold):** 84% recall, 39.6% precision, 3.3% false positive rate. On the 4,000-claim test set it flagged 212 claims, caught about $1.02M in fraudulent payouts and missed about $148K.
+
+*Results are on synthetic data. They show the pipeline works end to end, not real-world fraud performance.*
 
 ## Data
 The repo ships a **synthetic** claims generator (`src/generate_data.py`) so it runs with zero setup.
