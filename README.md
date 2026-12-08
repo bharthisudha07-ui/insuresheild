@@ -89,7 +89,7 @@ To use a real dataset (e.g. Kaggle "Vehicle Insurance Claim Fraud Detection"), s
 columns as needed) and an `is_fraud` label. Results on synthetic data demonstrate the pipeline,
 not real-world fraud performance - report real-data numbers if you switch.
 
-## AWS free-tier deployment (Week 4)
+## AWS free-tier deployment:
 - Model artifacts -> S3; API container -> EC2 t2.micro (or Lambda + API Gateway)
 - Logs/metrics -> CloudWatch; schedule `monitoring/drift_report.py` and retrain on drift
 
