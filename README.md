@@ -70,7 +70,7 @@ docker run -p 8000:8000 insureshield
 5. **Evaluation:** stratified 60/20/20 train/validation/test split; PR-AUC, ROC-AUC, recall at 5% FPR and dollars of fraud caught/missed.
 
 ## Results
-Fill this in after running `python -m src.train` (values are in `models/metrics.json`):
+Test-set results from `python -m src.train` (full values are saved in `models/metrics.json`):
 
 | Model | ROC-AUC | PR-AUC | Recall @ 5% FPR |
 |---|---|---|---|
